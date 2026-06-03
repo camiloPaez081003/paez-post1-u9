@@ -6,11 +6,10 @@ import org.springframework.security.authentication.dao.DaoAuthenticationProvider
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UserDetailsService; // <- REVISAR ESTA LÍNEA EXACTA
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -24,10 +23,14 @@ public class SecurityConfig {
 
     // 2. Configurar el proveedor de autenticación usando la interfaz nativa
     @Bean
+    // 2. Configurar el proveedor de autenticación adaptado a tu versión
     public DaoAuthenticationProvider authenticationProvider(UserDetailsService userDetailsService, PasswordEncoder passwordEncoder) {
-        DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
-        authProvider.setUserDetailsService(userDetailsService); // Ahora sí compilará de inmediato
+        // Le pasamos el servicio directamente dentro del constructor como lo pide el error en rojo
+        DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider(userDetailsService);
+
+        // Configuramos el codificador de contraseñas
         authProvider.setPasswordEncoder(passwordEncoder);
+
         return authProvider;
     }
 
