@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+    .dashboard-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 600px; margin: 50px auto; }
+    h1 { color: #333; }
+    .info { background-color: #e2e3e5; padding: 15px; border-radius: 4px; margin: 20px 0; color: #383d41; }
+    .btn-logout { display: inline-block; padding: 10px 20px; background-color: #dc3545; color: white; text-decoration: none; border-radius: 4px; border: none; cursor: pointer; font-size: 16px; }
+    .btn-logout:hover { background-color: #c82333; }
+    .btn-admin { display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px; margin-right: 10px; font-size: 16px; }
+    .btn-admin:hover { background-color: #0056b3; }
+  </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+  <h1>¡Bienvenido a la Aplicación!</h1>
+
+  <div class="info">
+    <p><strong>Usuario conectado:</strong> <span sec:authentication="name">Usuario</span></p>
+    <p><strong>Roles asignados:</strong> <span sec:authentication="principal.authorities">Roles</span></p>
+  </div>
+
+  <div sec:authorize="hasRole('ADMIN')" style="margin-bottom: 20px;">
+    <p style="color: #28a745; font-weight: bold;">Tienes permisos de Administrador:</p>
+    <a th:href="@{/admin}" class="btn-admin">Ir al Panel de Administración</a>
+  </div>
+
+  <form th:action="@{/logout}" method="post">
+    <button type="submit" class="btn-logout">Cerrar Sesión</button>
+  </form>
+</div>
+
+</body>
+</html>
